@@ -18,8 +18,8 @@ end
 
 v.on_key("q", function() swayimg.exit() end)
 
-v.on_key({ "Left", "bracketleft" }, function() v.open("prev") end)
-v.on_key({ "Right", "bracketright" }, function() v.open("next") end)
+v.on_key({ "Left", "bracketleft", "less", "Shift-less", "Shift-comma" }, function() v.open("prev") end)
+v.on_key({ "Right", "bracketright", "greater", "Shift-greater", "Shift-period" }, function() v.open("next") end)
 v.on_key("g", function() v.open("first") end)
 v.on_key("Shift-g", function() v.open("last") end)
 
