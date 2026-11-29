@@ -33,6 +33,21 @@ v.on_key("Ctrl-u", function() pan(0, big("y")) end)
 v.on_key("w", function() pan(-big("x"), 0) end)
 v.on_key("b", function() pan(big("x"), 0) end)
 
+v.drag_button = "MouseLeft"
+
+-- wheel zooms around the pointer (~8% per notch); Ctrl+wheel pans, Shift+wheel pans sideways
+v.on_scroll(function(kmods, horizontal, vertical)
+  horizontal, vertical = horizontal or 0, vertical or 0
+  if kmods == "Ctrl" then
+    pan(math.floor(-horizontal * STEP), math.floor(-vertical * STEP))
+  elseif kmods == "Shift" then
+    pan(math.floor(-(vertical + horizontal) * STEP), 0)
+  elseif vertical ~= 0 then
+    local m = swayimg.get_mouse_pos()
+    v.set_abs_scale(v.scale * 1.08 ^ -vertical, m.x, m.y)
+  end
+end)
+
 v.on_key({ "i", "Up", "plus", "equal" }, function() zoom(1.05) end)
 v.on_key({ "o", "Down", "minus" }, function() zoom(1 / 1.05) end)
 v.on_key("a", function() zoom(2) end)
