@@ -20,7 +20,11 @@ jobs:
         run: |
           pip install --upgrade pre-commit
           pre-commit --version
-          pre-commit autoupdate
+          # luacheck is pinned to an unreleased commit; autoupdate would reset it to the broken v1.2.0 tag.
+          grep -oP '^  - repo: \K\S+' .pre-commit-config.yaml \
+            | grep -vx 'https://github.com/lunarmodules/luacheck' \
+            | sed 's/^/--repo=/' \
+            | xargs pre-commit autoupdate
 
       - name: Commit and push changes
         run: |
