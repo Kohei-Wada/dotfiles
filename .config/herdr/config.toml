@@ -18,6 +18,7 @@ mouse_capture = true
 pane_borders = "auto"
 pane_outer_borders = false
 pane_gaps = false
+pane_scrollbars = false
 
 [ui.sound]
 enabled = true
