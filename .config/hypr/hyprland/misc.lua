@@ -13,3 +13,10 @@ hl.config {
     cm_auto_hdr = 0,
   },
 }
+
+-- imv blocks in eglSwapBuffers waiting for frame callbacks on hidden workspaces, then misses ANR pings
+hl.window_rule {
+  name = "imv-render-unfocused",
+  match = { class = "^imv$" },
+  render_unfocused = true,
+}
