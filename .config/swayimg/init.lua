@@ -37,3 +37,18 @@ v.on_key({ "i", "Up", "plus", "equal" }, function() zoom(1.05) end)
 v.on_key({ "o", "Down", "minus" }, function() zoom(1 / 1.05) end)
 v.on_key("a", function() v.set_fix_scale("real") end)
 v.on_key({ "0", "r" }, function() v.reset() end)
+
+-- v: append the image-pixel point under the mouse to ~/.cache/swayimg/marks.jsonl for Claude
+local MARKS = os.getenv("HOME") .. "/.cache/swayimg/marks.jsonl"
+
+v.on_key("v", function()
+  local m = swayimg.get_mouse_pos()
+  local pos = v.get_position()
+  local img = v.get_image()
+  local x = math.floor((m.x - pos.x) / v.scale)
+  local y = math.floor((m.y - pos.y) / v.scale)
+  os.execute("mkdir -p " .. os.getenv("HOME") .. "/.cache/swayimg")
+  local f = io.open(MARKS, "a")
+  f:write(string.format('{"time":%d,"path":%q,"x":%d,"y":%d}\n', os.time(), img.path, x, y))
+  f:close()
+end)
