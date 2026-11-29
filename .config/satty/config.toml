@@ -8,6 +8,6 @@
 "o" = "zoom:-5"
 "plus" = "zoom:+5"
 "minus" = "zoom:-5"
-"a" = "zoom:100"
+"a" = "scale:100"
 "q" = "exit"
-"0" = "zoom:0"
+"0" = "scale:0"
