@@ -35,7 +35,7 @@ v.on_key("b", function() pan(big("x"), 0) end)
 
 v.on_key({ "i", "Up", "plus", "equal" }, function() zoom(1.05) end)
 v.on_key({ "o", "Down", "minus" }, function() zoom(1 / 1.05) end)
-v.on_key("a", function() v.set_fix_scale("real") end)
+v.on_key("a", function() zoom(2) end)
 v.on_key({ "0", "r" }, function() v.reset() end)
 
 -- v: append the image-pixel point under the mouse to ~/.cache/swayimg/marks.jsonl for Claude
