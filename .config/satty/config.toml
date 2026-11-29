@@ -1,0 +1,10 @@
+# imv-like navigation (r = rectangle, e = ellipse stay as is)
+[keybinds]
+"h" = "pan-left"
+"j" = "pan-down"
+"k" = "pan-up"
+"l" = "pan-right"
+"i" = "zoom:+10"
+"o" = "zoom:-10"
+"a" = "zoom:100"
+"q" = "exit"
