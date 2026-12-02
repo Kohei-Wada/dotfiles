@@ -1,3 +1,0 @@
-> /COPILOT_FIX
-
-There is a bug in this code. Please identify the problem and fix it. Briefly explain the changes you made.

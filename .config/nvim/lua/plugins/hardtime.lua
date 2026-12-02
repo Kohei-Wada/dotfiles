@@ -21,9 +21,6 @@ return {
       -- neotest
       "neotest-summary",
 
-      -- copilot chat
-      "copilot-chat",
-
       -- trouble
       "trouble",
     },
