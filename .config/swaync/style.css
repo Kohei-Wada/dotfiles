@@ -1,0 +1,6 @@
+@import url("file:///etc/xdg/swaync/style.css");
+
+.widget-buttons-grid button:checked {
+  background: #89b4fa;
+  color: #1e1e2e;
+}

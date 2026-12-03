@@ -63,7 +63,8 @@ button:hover {
 #clock,
 #battery,
 #tray,
-#network {
+#network,
+#custom-control-center {
     margin-top: 2px;
     margin-bottom: 2px;
     margin-left: 4px;
@@ -160,6 +161,11 @@ button:hover {
 #clock {
     color: @maroon;
     border-bottom: 2px solid @maroon;
+}
+
+#custom-control-center {
+    color: @lavender;
+    border-bottom: 2px solid @lavender;
 }
 
 #tray {

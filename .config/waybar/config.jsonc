@@ -14,9 +14,9 @@
     "tray",
     "network",
     "pulseaudio",
-    "backlight",
     "battery",
-    "clock"
+    "clock",
+    "custom/control-center"
   ],
 
   "hyprland/workspaces": {
@@ -65,6 +65,26 @@
     }
   },
 
+  "custom/control-center": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "none": "󰂜",
+      "notification": "󰂚",
+      "dnd-none": "󰪓",
+      "dnd-notification": "󰂛",
+      "inhibited-none": "󰂜",
+      "inhibited-notification": "󰂚",
+      "dnd-inhibited-none": "󰪓",
+      "dnd-inhibited-notification": "󰂛"
+    },
+    "tooltip": false,
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
   "tray": {
     "spacing": 10
   },
@@ -78,7 +98,7 @@
     "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
     "tooltip-format-disconnected": "Disconnected",
     "interface": "wlp0s20f3",
-    "on-click": "ghostty -e nmtui"
+    "on-click": "networkmanager_dmenu"
   },
 
   "pulseaudio": {
@@ -96,16 +116,6 @@
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "scroll-step": 5,
     "tooltip-format": "{desc} — {volume}%"
-  },
-
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "{icon}  {percent}%",
-    "format-icons": ["󰃞", "󰃟", "󰃠"],
-    "on-scroll-up": "brightnessctl set 5%+",
-    "on-scroll-down": "brightnessctl set 5%-",
-    "on-click": "~/.config/waybar/scripts/brightness-popup",
-    "tooltip-format": "Brightness {percent}%"
   },
 
   "battery": {
