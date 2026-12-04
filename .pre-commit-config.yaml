@@ -63,7 +63,7 @@ repos:
         files: .config/hypr/
 
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.8
+    rev: v2.6.10
     hooks:
       - id: biome-lint
         # Lint only: the herdr-app mods are clones of upstream code, so no rewrites.
