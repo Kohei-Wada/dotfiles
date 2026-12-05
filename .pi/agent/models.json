@@ -133,6 +133,22 @@
           ],
           "maxTokens": 32768,
           "name": "Qwen4 35B-A3B (thor)"
+        },
+        {
+          "contextWindow": 262144,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "qwen4-ja:35b-a3b",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 32768,
+          "name": "Qwen4 35B-A3B ja uncensored (thor)"
         }
       ]
     }
