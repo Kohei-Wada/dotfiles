@@ -1,4 +1,5 @@
 {
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
   "lastChangelogVersion": "1.8.0",
   "theme": "dark",
   "packages": [
@@ -20,5 +21,17 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+  },
+  "compaction": {
+    "modelOverrides": {
+      "llama-swap/bonsai2.5:27b-q2_0": {
+        "reserveTokens": 6000,
+        "keepRecentTokens": 8000
+      },
+      "llama-swap/qwen3:8b": {
+        "reserveTokens": 8000,
+        "keepRecentTokens": 10000
+      }
+    }
   }
 }
