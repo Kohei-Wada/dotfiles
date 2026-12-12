@@ -1,0 +1,10 @@
+[Unit]
+Description=Upgrade my tools in the nix profile daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target

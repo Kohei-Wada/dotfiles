@@ -1,0 +1,11 @@
+[Unit]
+Description=Upgrade my tools in the nix profile
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Some tools are private on GitHub; gh's token lets nix fetch them.
+ExecStart=/bin/sh -c 'NIX_CONFIG="access-tokens = github.com=$(gh auth token)" exec nix profile upgrade --all'
+# Keep the last 3 generations, then free what nothing uses any more.
+ExecStartPost=/bin/sh -c 'exec nix-env -p "$HOME/.local/state/nix/profiles/profile" --delete-generations +3'
+ExecStartPost=/bin/sh -c 'exec nix-collect-garbage'
